@@ -83,6 +83,10 @@ Use $java-domain-driven-design to refactor this Spring Boot order service into p
 
 The skill has been validated with the skill validator and is currently in a valid state.
 
+## License
+
+This repository is licensed under the MIT License. See `LICENSE`.
+
 ## Notes
 
 This repository now includes a user-facing `README.md` for navigation, but the skill itself is driven by:

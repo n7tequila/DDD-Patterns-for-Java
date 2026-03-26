@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Domain-Driven Design"
+  short_description: "Design Java DDD systems and bounded contexts."
+  default_prompt: "Use $java-domain-driven-design to design a Java modular monolith or service with bounded contexts, aggregates, ACLs, contracts, query models, and clear application-domain-infrastructure boundaries."

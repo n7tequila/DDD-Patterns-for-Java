@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Java / JVM
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Maven
+target/
+.mvn/timing.properties
+
+# Gradle
+.gradle/
+build/
+out/
+
+# Test / coverage
+coverage/
+jacoco.exec
+.nyc_output/
+
+# Environment / local config
+.env
+.env.*
+*.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+
+# OS / editor noise
+Thumbs.db
