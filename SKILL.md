@@ -1,6 +1,6 @@
 ---
 name: java-domain-driven-design
-description: Design and implement Java systems with Domain-Driven Design, including bounded contexts, aggregates, entities, value objects, repositories, domain services, application services, domain events, anti-corruption layers, shared kernel, published contracts, query-side models, sagas, and modular package or multi-module structure. Use this skill whenever the user asks for Java backend architecture or coding that should reflect DDD, clean architecture, rich domain models, modular monolith design, Spring Boot service design, aggregate modeling, CQRS-style read models, cross-context integration, or domain-focused refactoring, even if the user does not explicitly say "DDD".
+description: Design, implement, and review Java systems with Domain-Driven Design, including bounded contexts, aggregates, entities, value objects, repositories, domain services, application services, domain events, anti-corruption layers, shared kernel, published contracts, query-side models, sagas, and modular package or multi-module structure. Use this skill whenever the user asks for Java backend architecture or coding that should reflect DDD, clean architecture, rich domain models, modular monolith design, Spring Boot service design, aggregate modeling, CQRS-style read models, cross-context integration, or domain-focused refactoring, even if the user does not explicitly say "DDD". Also use this skill when reviewing Java code for DDD adherence, auditing a codebase for architectural health, or evaluating whether existing code follows DDD principles.
 ---
 
 # Java Domain Driven Design
@@ -11,6 +11,10 @@ Design code around domain language and business invariants first, then fit frame
 
 ## Working Mode
 
+Choose the mode that matches the request.
+
+### Design And Build Mode
+
 Follow this sequence unless the user asks for only one step:
 
 1. Identify the core domain language.
@@ -19,6 +23,23 @@ Follow this sequence unless the user asks for only one step:
 4. Implement application services as orchestration only.
 5. Adapt infrastructure to the domain instead of leaking infrastructure into the domain.
 6. Return a concrete code structure, not only theory.
+
+### Code Review Mode
+
+Use this mode when the user asks to review, audit, or evaluate existing Java code against DDD principles. Read [references/ddd-code-review.md](./references/ddd-code-review.md) for the full review reference including the code smell catalog, severity model, and output template.
+
+Follow this sequence:
+
+1. Map the structure. Identify packages, modules, and dependency directions before reading method bodies.
+2. Locate the domain. Find where business logic lives and where it has leaked.
+3. Check layer boundaries. Verify that each layer only depends on layers closer to the domain.
+4. Evaluate tactical patterns. Assess whether entities, value objects, aggregates, and services are used correctly.
+5. Assess strategic alignment. Determine whether bounded context boundaries are respected.
+6. Report findings. Use the severity model and code smell catalog from [references/ddd-code-review.md](./references/ddd-code-review.md).
+
+When reviewing code without design documentation, reconstruct the implicit domain model first by finding the nouns, verbs, write paths, dependency graph, and integration seams. Then compare the implicit model to DDD ideals. Gaps are findings.
+
+Structure the review report using the output template in [references/ddd-code-review.md](./references/ddd-code-review.md). Lead with the highest-severity findings.
 
 ## Start With Domain Discovery
 
@@ -162,6 +183,7 @@ When asked to design or code, provide the most useful artifact for the request:
 - For feature requests: command flow, domain model changes, application service, repository port, and adapter sketch
 - For coding requests: compilable Java classes with concise comments only where necessary
 - For refactoring requests: target design, migration steps, and the first safe code slice to implement
+- For review requests: structured review report following the template in [references/ddd-code-review.md](./references/ddd-code-review.md), with severity-graded findings and concrete fix recommendations
 
 Prefer concrete class and package names over abstract advice.
 
@@ -197,6 +219,7 @@ Before finishing, verify:
 - Use [references/tactical-patterns.md](./references/tactical-patterns.md) for modeling decisions.
 - Use [references/java-ddd-layout.md](./references/java-ddd-layout.md) for package layout, module dependencies, and Spring adapter placement.
 - Use [references/ddd-checklist.md](./references/ddd-checklist.md) as a final review pass before delivering architecture or code.
+- Use [references/ddd-code-review.md](./references/ddd-code-review.md) when reviewing existing code against DDD principles, auditing a codebase, or evaluating a pull request.
 - Use [references/shared-kernel.md](./references/shared-kernel.md) before introducing a shared base module or common domain abstractions.
 - Use [references/anti-corruption-layer.md](./references/anti-corruption-layer.md) when integrating across bounded contexts or legacy systems.
 - Use [references/assemblers.md](./references/assemblers.md) when defining DTO, command, persistence, or ACL translation components.
